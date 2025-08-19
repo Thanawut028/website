@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เพิ่มสินค้า</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-4">เพิ่มสินค้า</h2>
+    <form id="productForm" class="space-y-4">
+      <input id="name" type="text" placeholder="ชื่อสินค้า" required class="w-full p-2 border rounded" />
+      <input id="image" type="text" placeholder="ลิงก์รูปภาพ" required class="w-full p-2 border rounded" />
+      <input id="speed" type="text" placeholder="ความเร็ว (เช่น 60 km/h)" class="w-full p-2 border rounded" />
+      <input id="weight" type="text" placeholder="น้ำหนัก (เช่น 150 Kg)" class="w-full p-2 border rounded" />
+      <input id="battery" type="text" placeholder="แบตเตอรี่ (เช่น 4 Hr)" class="w-full p-2 border rounded" />
+      <input id="range" type="text" placeholder="ระยะทาง (เช่น 60 km)" class="w-full p-2 border rounded" />
+      <input id="price" type="text" placeholder="ราคา (เช่น 99,999)" required class="w-full p-2 border rounded" />
+      <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">เพิ่มสินค้า</button>
+    </form>
+  </div>
+
+  <div class="max-w-6xl mx-auto mt-8">
+    <h2 class="text-xl font-semibold mb-4">รายการสินค้า</h2>
+    <div id="productList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+  </div>
+
+  <script>
+  const form = document.getElementById("productForm");
+  const productList = document.getElementById("productList");
+
+  // โหลดสินค้าจาก LocalStorage และแสดง
+  function loadProducts() {
+    const products = JSON.parse(localStorage.getItem("products")) || [];
+    productList.innerHTML = ""; // ล้างรายการเก่า
+    products.forEach((p, index) => {
+      productList.innerHTML += `
+        <div class="bg-white p-4 rounded shadow">
+          <img src="${p.image}" alt="${p.name}" class="w-full h-40 object-cover rounded mb-2">
+          <h3 class="text-lg font-bold">${p.name}</h3>
+          <p>ความเร็ว: ${p.speed || '-'}</p>
+          <p>น้ำหนัก: ${p.weight || '-'}</p>
+          <p>แบตเตอรี่: ${p.battery || '-'}</p>
+          <p>ระยะทาง: ${p.range || '-'}</p>
+          <p class="font-bold text-blue-600 mt-2">ราคา: ${p.price}</p>
+        </div>
+      `;
+    });
+  }
+
+  // เพิ่มสินค้าใหม่
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const newProduct = {
+      name: document.getElementById("name").value,
+      image: document.getElementById("image").value,
+      speed: document.getElementById("speed").value,
+      weight: document.getElementById("weight").value,
+      battery: document.getElementById("battery").value,
+      range: document.getElementById("range").value,
+      price: document.getElementById("price").value,
+    };
+
+    const products = JSON.parse(localStorage.getItem("products")) || [];
+    products.unshift(newProduct); // เพิ่มไว้ด้านหน้า
+    localStorage.setItem("products", JSON.stringify(products));
+    form.reset();
+    
+    // เด้งกลับไปหน้าเดิม เช่น index.html
+    window.location.href = "งานจริง.html"; // เปลี่ยนเป็นชื่อไฟล์หน้าหลักของคุณ
+  });
+
+  // โหลดสินค้าทันทีเมื่อเปิดหน้า
+  window.onload = loadProducts;
+</script>
+</body>
+</html>

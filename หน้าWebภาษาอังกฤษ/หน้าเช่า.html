@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H SEM EV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-straight/css/uicons-solid-straight.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #f7f9fb;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .header-img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .section-title {
+    margin: 20px 0 10px;
+    font-size: 24px;
+    color: #3799ea;
+    font-weight: bold;
+  }
+
+  .price {
+    color: #3799ea;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  .logo img {
+    height: 80px;
+    /* ปรับขนาดความสูงตามที่ต้องการ */
+    width: auto;
+    /* รักษาสัดส่วนของรูปภาพ */
+    max-height: 60px;
+    /* เพื่อไม่ให้เกินขนาดที่ตั้งไว้ */
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: sans-serif;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: white;
+    position: relative;
+  }
+
+  .logo {
+    flex-shrink: 0;
+  }
+
+  .nav-menu {
+    display: flex;
+    gap: 80px;
+  }
+
+  .nav-menu a {
+    text-decoration: none;
+    color: black;
+    font-weight: 400;
+  }
+
+  .hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  hr {
+    margin: 0;
+    color: inherit;
+    border: 0;
+    border-top: var(--bs-border-width) solid;
+    opacity: .25;
+  }
+
+  @media (max-width: 768px) {
+    .nav-menu {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: white;
+      padding: 10px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      /* ให้เมนูอยู่เหนือ element อื่น */
+    }
+
+    .nav-menu.active {
+      display: flex;
+    }
+
+    .hamburger {
+      display: block;
+    }
+
+  }
+
+  .nav-menu a.active {
+    background-color: #5fc1f0;
+    color: white;
+    padding: 1px 9px;
+    border-radius: 20px;
+  }
+</style>
+
+<body class="bg-white font-sans">
+  <header class="header">
+    <!-- Logo -->
+    <a href="งานจริง.html" class="logo">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+        alt="H SEM Logo" height="60">
+    </a>
+
+    <!-- Hamburger icon -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <img src="https://i.postimg.cc/rFnR6R57/Vector.png" alt="Menu" style="width: 30px;">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu" id="navMenu">
+      <a href="หน้าProduct.html">Product</a>
+      <a href="หน้าเช่า.html" class="active">Rental</a>
+      <a href="Promotion.html">Promotion</a>
+      <a href="Social.html">Social</a>
+      <a href="about us.html">About us</a>
+      <!-- Language Switcher -->
+      <a href="../หน้าWebภาษาไทย/หน้าเช่า.html" class="language-switcher">
+        <i class="fi fi-sr-globe" style="font-size: 20px; vertical-align: middle;"></i>
+        <span style="color: rgb(0, 170, 255);">EN</span>
+      </a>
+    </nav>
+  </header>
+  <script>
+    function toggleMenu() {
+      document.getElementById("navMenu").classList.toggle("active");
+    }
+  </script>
+  </header>
+
+  <html lang="en">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>
+      Choose your EV
+    </title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet" />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
+  </head>
+  <hr style="border: none; border-top: 2px solid #000000;width: 2rem0;">
+
+  <body class="bg-white p-6 sm:p-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+        <h2 class="text-lg sm:text-xl font-semibold italic font-sans text-sky-500 whitespace-nowrap">
+          <span class="font-normal">
+            Choose your
+          </span>
+          EV
+        </h2>
+        <button
+          class="inline-flex items-center gap-2 bg-sky-400 hover:bg-sky-500 text-white text-xs sm:text-sm font-medium rounded-full px-4 py-1.5 whitespace-nowrap"
+          type="button">
+          <i class="fas fa-arrow-right">
+          </i>
+          Rent Now
+        </button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 max-w-3xl mx-auto">
+        <!-- Card 1 -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-4 flex flex-col transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+          <div class="relative w-full h-24 sm:h-28 mb-3 flex-shrink-0 max-w-[220px] mx-auto sm:mx-0">
+            <img alt="Yellow Ciao electric scooter with studio yellow and white background"
+              class="rounded-lg object-cover w-full h-full" height="96"
+              src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-ciao-color.jpg" width="220" />
+          </div>
+          <h3 class="text-base font-normal mb-3 text-center sm:text-left">
+            Ciao
+          </h3>
+          <div class="grid grid-cols-2 gap-y-2 text-gray-400 text-xs mb-4">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-tachometer-alt text-sm">
+              </i>
+              <span>
+                60 km/h
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-weight-hanging text-sm">
+              </i>
+              <span>
+                150 kg
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-bolt text-sm">
+              </i>
+              <span>
+                4 Hr
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-sm">
+              </i>
+              <span>
+                60 km
+              </span>
+            </div>
+          </div>
+          <hr class="border-gray-200 mb-3" />
+          <div class="text-xs text-gray-700 flex justify-between items-center">
+            <span>
+              Price
+            </span>
+            <span>
+              <strong class="text-sky-700">
+                THB 120
+              </strong>
+              /day
+            </span>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-4 flex flex-col transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+          <div class="relative w-full h-24 sm:h-28 mb-3 flex-shrink-0 max-w-[220px] mx-auto sm:mx-0">
+            <img alt="Black Wings electric scooter with gray geometric background"
+              class="rounded-lg object-cover w-full h-full" height="96"
+              src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-wing-color.jpg" width="220" />
+          </div>
+          <h3 class="text-base font-normal mb-3 text-center sm:text-left">
+            Wings
+          </h3>
+          <div class="grid grid-cols-2 gap-y-2 text-gray-400 text-xs mb-4">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-tachometer-alt text-sm">
+              </i>
+              <span>
+                60 km/h
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-weight-hanging text-sm">
+              </i>
+              <span>
+                150 kg
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-bolt text-sm">
+              </i>
+              <span>
+                4 Hr
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-sm">
+              </i>
+              <span>
+                60 km
+              </span>
+            </div>
+          </div>
+          <hr class="border-gray-200 mb-3" />
+          <div class="text-xs text-gray-700 flex justify-between items-center">
+            <span>
+              Price
+            </span>
+            <span>
+              <strong class="text-sky-700">
+                THB 120
+              </strong>
+              /day
+            </span>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-4 flex flex-col transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+          <div class="relative w-full h-24 sm:h-28 mb-3 flex-shrink-0 max-w-[220px] mx-auto sm:mx-0">
+            <img alt="Red Mobila G electric scooter with city background and gray geometric shape"
+              class="rounded-lg object-cover w-full h-full" height="96"
+              src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-mobila-g-color-2.jpg" width="220" />
+          </div>
+          <h3 class="text-base font-normal mb-3 text-center sm:text-left">
+            Mobila G
+          </h3>
+          <div class="grid grid-cols-2 gap-y-2 text-gray-400 text-xs mb-4">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-tachometer-alt text-sm">
+              </i>
+              <span>
+                60 km/h
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-weight-hanging text-sm">
+              </i>
+              <span>
+                150 kg
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-bolt text-sm">
+              </i>
+              <span>
+                4 Hr
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-sm">
+              </i>
+              <span>
+                60 km
+              </span>
+            </div>
+          </div>
+          <hr class="border-gray-200 mb-3" />
+          <div class="text-xs text-gray-700 flex justify-between items-center">
+            <span>
+              Price
+            </span>
+            <span>
+              <strong class="text-sky-700">
+                THB 120
+              </strong>
+              /day
+            </span>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-4 flex flex-col transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+          <div class="relative w-full h-24 sm:h-28 mb-3 flex-shrink-0 max-w-[220px] mx-auto sm:mx-0">
+            <img alt="Black Wings electric scooter with gray geometric background"
+              class="rounded-lg object-cover w-full h-full" height="96"
+              src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-wing-color.jpg" width="220" />
+          </div>
+          <h3 class="text-base font-normal mb-3 text-center sm:text-left">
+            Wings
+          </h3>
+          <div class="grid grid-cols-2 gap-y-2 text-gray-400 text-xs mb-4">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-tachometer-alt text-sm">
+              </i>
+              <span>
+                60 km/h
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-weight-hanging text-sm">
+              </i>
+              <span>
+                150 kg
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-bolt text-sm">
+              </i>
+              <span>
+                4 Hr
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-sm">
+              </i>
+              <span>
+                60 km
+              </span>
+            </div>
+          </div>
+          <hr class="border-gray-200 mb-3" />
+          <div class="text-xs text-gray-700 flex justify-between items-center">
+            <span>
+              Price
+            </span>
+            <span>
+              <strong class="text-sky-700">
+                THB 120
+              </strong>
+              /day
+            </span>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-4 flex flex-col transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+          <div class="relative w-full h-24 sm:h-28 mb-3 flex-shrink-0 max-w-[220px] mx-auto sm:mx-0">
+            <img alt="Blue Mobila S electric scooter with city background and yellow geometric shape"
+              class="rounded-lg object-cover w-full h-full" height="96"
+              src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-mobila-s-color.jpg" width="220" />
+          </div>
+          <h3 class="text-base font-normal mb-3 text-center sm:text-left">
+            Mobila S
+          </h3>
+          <div class="grid grid-cols-2 gap-y-2 text-gray-400 text-xs mb-4">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-tachometer-alt text-sm">
+              </i>
+              <span>
+                60 km/h
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-weight-hanging text-sm">
+              </i>
+              <span>
+                150 kg
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-bolt text-sm">
+              </i>
+              <span>
+                4 Hr
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-sm">
+              </i>
+              <span>
+                60 km
+              </span>
+            </div>
+          </div>
+          <hr class="border-gray-200 mb-3" />
+          <div class="text-xs text-gray-700 flex justify-between items-center">
+            <span>
+              Price
+            </span>
+            <span>
+              <strong class="text-sky-700">
+                THB 120
+              </strong>
+              /day
+            </span>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div
+          class="bg-white rounded-xl shadow-lg p-4 flex flex-col transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+          <div class="relative w-full h-24 sm:h-28 mb-3 flex-shrink-0 max-w-[220px] mx-auto sm:mx-0">
+            <img alt="Yellow Ciao electric scooter with studio yellow and white background"
+              class="rounded-lg object-cover w-full h-full" height="96"
+              src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-ciao-color.jpg" width="220" />
+          </div>
+          <h3 class="text-base font-normal mb-3 text-center sm:text-left">
+            Ciao
+          </h3>
+          <div class="grid grid-cols-2 gap-y-2 text-gray-400 text-xs mb-4">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-tachometer-alt text-sm">
+              </i>
+              <span>
+                60 km/h
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-weight-hanging text-sm">
+              </i>
+              <span>
+                150 kg
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-bolt text-sm">
+              </i>
+              <span>
+                4 Hr
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-sm">
+              </i>
+              <span>
+                60 km
+              </span>
+            </div>
+          </div>
+          <hr class="border-gray-200 mb-3" />
+          <div class="text-xs text-gray-700 flex justify-between items-center">
+            <span>
+              Price
+            </span>
+            <span>
+              <strong class="text-sky-700">
+                THB 120
+              </strong>
+              /day
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <style>
+
+  </style>
+
+  </html>
+  <!-- เส้นปะ -->
+  <hr class="border-t-2 border-dashed border-black my-6">
+  </section>
+  <!-- Compare -->
+
+  <body class="bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-10">
+      <h2 class="text-center text-blue-600 font-semibold italic text-xl mb-10 select-none"
+        style="font-style: italic; font-weight: 600;">
+        Compare
+      </h2>
+      <div class="flex flex-col sm:flex-row justify-center gap-10">
+        <!-- Column 1 -->
+        <div class="flex flex-col items-center max-w-[180px] w-full sm:w-auto">
+          <select aria-label="Select Mobila S / Wings"
+            class="mb-6 w-full max-w-[160px] text-blue-600 border border-blue-400 rounded-md py-1 px-3 text-sm cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-400">
+            <option selected="">
+              Mobila S / Wings
+            </option>
+          </select>
+          <div class="relative w-[160px] h-[120px] mb-6">
+            <img alt="Black Mobila S / Wings scooter parked indoors with a modern background"
+              class="absolute top-0 left-0 w-full h-full object-contain" height="120"
+              src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-wing-color.jpg" width="160" />
+          </div>
+          <div class="flex flex-col space-y-4 text-center text-gray-700 text-xs select-none">
+            <div class="flex flex-col items-center">
+              <i class="fas fa-tachometer-alt text-gray-400 mb-1">
+              </i>
+              <span>
+                60 Km/H
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <i class="fas fa-weight-hanging text-gray-400 mb-1">
+              </i>
+              <span>
+                150 Kg
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <i class="fas fa-bolt text-gray-400 mb-1">
+              </i>
+              <span>
+                4 H
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <i class="fas fa-map-marker-alt text-gray-400 mb-1">
+              </i>
+              <span>
+                60 Km
+              </span>
+            </div>
+          </div>
+          <select aria-label="Select Package for Mobila S / Wings"
+            class="mt-10 mb-3 w-full max-w-[160px] bg-white border border-blue-600 text-blue-600 text-sm rounded-md py-2 px-3 cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-600">
+            <option selected="">
+              Package 7 Day
+            </option>
+            <option>
+              Package 15 Day
+            </option>
+            <option>
+              Package 30 Day
+            </option>
+            <option>
+              Package 90 Day
+            </option>
+            <option>
+              Package 365 Day
+            </option>
+          </select>
+          <div class="w-full max-w-[160px] border-t border-gray-300 pt-2 text-xs text-gray-500 flex justify-between">
+            <span>
+              Price
+            </span>
+            <span>
+              <span class="text-blue-600 font-semibold">
+                THB 120
+              </span>
+              /day
+            </span>
+          </div>
+        </div>
+        <!-- Column 2 -->
+        <div class="flex flex-col items-center max-w-[180px] w-full sm:w-auto">
+          <select aria-label="Select Ciao"
+            class="mb-6 w-full max-w-[160px] text-blue-600 border border-blue-400 rounded-md py-1 px-3 text-sm cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-400">
+            <option selected="">
+              Ciao
+            </option>
+          </select>
+          <div class="relative w-[160px] h-[120px] mb-6">
+            <img alt="Yellow Ciao scooter side view with studio lighting and yellow background"
+              class="absolute top-0 left-0 w-full h-full object-contain" height="120"
+              src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-ciao-color.jpg" width="160" />
+          </div>
+          <div class="flex flex-col space-y-4 text-center text-gray-700 text-xs select-none">
+            <div class="flex flex-col items-center">
+              <i class="fas fa-tachometer-alt text-gray-400 mb-1">
+              </i>
+              <span>
+                60 Km/H
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <i class="fas fa-weight-hanging text-gray-400 mb-1">
+              </i>
+              <span>
+                150 Kg
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <i class="fas fa-bolt text-gray-400 mb-1">
+              </i>
+              <span>
+                4 H
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <i class="fas fa-map-marker-alt text-gray-400 mb-1">
+              </i>
+              <span>
+                60 Km
+              </span>
+            </div>
+          </div>
+          <select aria-label="Select Package for Ciao"
+            class="mt-10 mb-3 w-full max-w-[160px] bg-white border border-blue-600 text-blue-600 text-sm rounded-md py-2 px-3 cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-600">
+            <option selected="">
+              Package 7 Day
+            </option>
+            <option>
+              Package 15 Day
+            </option>
+            <option>
+              Package 30 Day
+            </option>
+            <option>
+              Package 90 Day
+            </option>
+            <option>
+              Package 365 Day
+            </option>
+          </select>
+          <div class="w-full max-w-[160px] border-t border-gray-300 pt-2 text-xs text-gray-500 flex justify-between">
+            <span>
+              Price
+            </span>
+            <span>
+              <span class="text-blue-600 font-semibold">
+                THB 150
+              </span>
+              /day
+            </span>
+          </div>
+        </div>
+        <!-- Column 3 -->
+        <div class="flex flex-col items-center max-w-[180px] w-full sm:w-auto">
+          <select aria-label="Select Mobila G"
+            class="mb-6 w-full max-w-[160px] text-blue-600 border border-blue-400 rounded-md py-1 px-3 text-sm cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-400">
+            <option selected="">
+              Mobila G
+            </option>
+          </select>
+          <div class="relative w-[160px] h-[120px] mb-6">
+            <img alt="Red Mobila G scooter side view with city background"
+              class="absolute top-0 left-0 w-full h-full object-contain" height="120"
+              src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-mobila-g-color-2.jpg" width="160" />
+          </div>
+          <div class="flex flex-col space-y-4 text-center text-gray-700 text-xs select-none">
+            <div class="flex flex-col items-center">
+              <i class="fas fa-tachometer-alt text-gray-400 mb-1">
+              </i>
+              <span>
+                60 Km/H
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <i class="fas fa-weight-hanging text-gray-400 mb-1">
+              </i>
+              <span>
+                150 Kg
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <i class="fas fa-bolt text-gray-400 mb-1">
+              </i>
+              <span>
+                4 H
+              </span>
+            </div>
+            <div class="flex flex-col items-center">
+              <i class="fas fa-map-marker-alt text-gray-400 mb-1">
+              </i>
+              <span>
+                60 Km
+              </span>
+            </div>
+          </div>
+          <select aria-label="Select Package for Mobila G"
+            class="mt-10 mb-3 w-full max-w-[160px] bg-white border border-blue-600 text-blue-600 text-sm rounded-md py-2 px-3 cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-600">
+            <option selected="">
+              Package 7 Day
+            </option>
+            <option>
+              Package 15 Day
+            </option>
+            <option>
+              Package 30 Day
+            </option>
+            <option>
+              Package 90 Day
+            </option>
+            <option>
+              Package 365 Day
+            </option>
+          </select>
+          <div class="w-full max-w-[160px] border-t border-gray-300 pt-2 text-xs text-gray-500 flex justify-between">
+            <span>
+              Price
+            </span>
+            <span>
+              <span class="text-blue-600 font-semibold">
+                THB 200
+              </span>
+              /day
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-10">
+        <button aria-label="Rent Now"
+          class="bg-blue-600 text-white text-lg rounded-lg py-3 px-14 flex items-center gap-3 select-none hover:bg-blue-700 transition">
+          Rent Now
+          <i class="fas fa-arrow-right">
+          </i>
+        </button>
+      </div>
+    </div>
+    <style>
+      /* Mobile only changes */
+      @media (max-width: 639px) {
+
+        /* Make container flex row with 3 cards side by side, no scroll, fit screen width */
+        div.flex.flex-col.sm\:flex-row.justify-center.gap-10 {
+          flex-direction: row !important;
+          justify-content: space-between !important;
+          gap: 0 !important;
+          overflow-x: visible !important;
+          padding-bottom: 0 !important;
+        }
+
+        /* Each card takes equal width to fit 3 cards exactly */
+        div.flex.flex-col.items-center.max-w-\[180px\] {
+          max-width: none !important;
+          flex: 1 1 0 !important;
+          margin: 0 0.25rem !important;
+          min-width: 0;
+        }
+
+        /* Adjust images container width to full card width */
+        div.relative.w-\[160px\].h-\[120px\].mb-6 {
+          width: 100% !important;
+          height: auto !important;
+          aspect-ratio: 4 / 3;
+        }
+
+        div.relative.w-\[160px\].h-\[120px\].mb-6 img {
+          position: absolute !important;
+          width: 100% !important;
+          height: 100% !important;
+          top: 0 !important;
+          left: 0 !important;
+          object-fit: contain !important;
+        }
+
+        /* Make selects full width */
+        select {
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+
+        /* Adjust Rent Now button width on mobile */
+        button[aria-label="Rent Now"] {
+          width: 100% !important;
+          max-width: 320px !important;
+          padding-left: 1.5rem !important;
+          padding-right: 1.5rem !important;
+          font-size: 1.125rem !important;
+          /* text-lg */
+        }
+      }
+    </style>
+  </body>
+
+</html>
+
+<hr style="border: none; border-top: 1px solid #000000; margin: 2rem 0;">
+<footer style="background-color: #fff; padding: 3rem 1rem; font-family: sans-serif;">
+  <div class="footer-container">
+    <!-- Social Section -->
+    <div class="footer-social">
+      <p class="social-title">Follow us on</p>
+      <div class="social-icons">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733635.png" alt="X">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/LINE_logo.svg/512px-LINE_logo.svg.png"
+          alt="LINE">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+        <img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook">
+      </div>
+      <!-- Store Buttons -->
+      <div class="store-buttons" style="display: flex; flex-direction: column; gap: 14px; margin-top: 1.5rem;">
+        <a href="#">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store"
+            style="width: 100px;">
+        </a>
+        <a href="#">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+            alt="Google Play" style="width: 100px;">
+        </a>
+      </div>
+    </div>
+
+    <!-- Links Section -->
+    <div class="footer-links">
+      <div class="link-col">
+        <p><strong>Home</strong></p>
+        <p><strong>Product</strong></p>
+        <p><strong>Rental</strong></p>
+        <p><strong>Promotion</strong></p>
+        <p><strong>Social</strong></p>
+        <p><strong>About us</strong></p>
+      </div>
+      <div class="link-col">
+        <p>Mobila S/ Wings</p>
+        <p>Mobila G Gen 1</p>
+        <p>Mobila G V.1</p>
+        <p>Mobila G V.2</p>
+        <p>Wings G</p>
+        <p>Lazer</p>
+      </div>
+      <div class="link-col">
+        <p>Blog/Review</p>
+        <p>News</p>
+        <p>Address</p>
+        <p>Support</p>
+        <p>&nbsp;</p> <!-- เติมให้ความสูงเท่าคอลัมน์อื่น -->
+        <p>&nbsp;</p>
+      </div>
+    </div>
+
+    <!-- Logo Section -->
+    <div class="footer-logo">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+        alt="Logo">
+      <p><em>H SEM MOTOR</em></p>
+      <p class="copyright">© 2025 HSEM-Rental. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .footer-social img {
+    width: 24px;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-logo img {
+    width: 120px;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 3rem;
+    text-align: left;
+    align-items: start;
+  }
+
+  .link-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .link-col p {
+    margin: 0.3rem 0;
+  }
+
+  .footer-links div p {
+    margin: 0.3rem 0;
+  }
+
+  .social-title {
+    color: #1877f2;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .copyright {
+    font-size: 0.85rem;
+    color: #555;
+  }
+
+  @media (max-width: 768px) {
+    .footer-container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ให้โลโก้อยู่บนสุด */
+    .footer-logo {
+      order: 1;
+      margin-top: 1rem;
+    }
+
+    /* ให้ social icons อยู่ด้านล่าง */
+    .footer-social {
+      order: 2;
+      margin-top: 1.5rem;
+    }
+
+    /* จัด social icons ให้อยู่ตรงกลาง */
+    .social-icons {
+      justify-content: center;
+    }
+
+    /* อาจซ่อนบางอย่างถ้าต้องการ */
+    .footer-links {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>H SEM EV</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <script>
+    function selectPlan(planId) {
+      document.querySelectorAll('.plan-card').forEach(card => {
+        card.classList.remove('ring-2', 'ring-blue-500');
+      });
+      document.getElementById(planId).classList.add('ring-2', 'ring-blue-500');
+    }
+  </script>
+
+</head>
+
+<body class="bg-white font-sans">
+  <header class="header">
+    <!-- Logo -->
+    <a href="หน้าหลัก.html" class="logo">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+        alt="H SEM Logo" height="60">
+    </a>
+
+    <!-- Hamburger icon -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <img src="https://i.postimg.cc/rFnR6R57/Vector.png" alt="Menu" style="width: 30px;">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu" id="navMenu">
+      <a href="หน้าสินค้า.html" class="active">สินค้า</a>
+      <a href="หน้าเช่า.html">หน้าเช่า</a>
+      <a href="โปรโมชั่น.html">โปรโมชั่น</a>
+      <a href="สังคม.html">สังคม</a>
+      <a href="ติดต่อเรา.html">ติดต่อเรา</a>
+      <!-- Language Switcher -->
+      <a href="../หน้าWebภาษาอังกฤษ/หน้าสั่งซื้อ.html" class="language-switcher">
+        <i class="fi fi-sr-globe" style="font-size: 20px; vertical-align: middle;"></i>
+        <span style="color: rgb(0, 170, 255);">TH</span>
+      </a>
+    </nav>
+  </header>
+
+  <style>
+    .logo img {
+      height: 80px;
+      /* ปรับขนาดความสูงตามที่ต้องการ */
+      width: auto;
+      /* รักษาสัดส่วนของรูปภาพ */
+      max-height: 60px;
+      /* เพื่อไม่ให้เกินขนาดที่ตั้งไว้ */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: white;
+      position: relative;
+    }
+
+    .logo {
+      flex-shrink: 0;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 80px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        padding: 10px 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        /* ให้เมนูอยู่เหนือ element อื่น */
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+    }
+
+    .nav-menu a.active {
+      background-color: #5fc1f0;
+      color: white;
+      padding: 1px 9px;
+      border-radius: 20px;
+    }
+  </style>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navMenu").classList.toggle("active");
+    }
+  </script>
+
+  <!-- Product Section -->
+  <section class="text-center py-10">
+    <h1 class="text-3xl font-bold">Wings</h1>
+    <p class="text-blue-500 text-2xl">99,999.-</p>
+    <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-wing-color.jpg" alt="Wings"
+      class="mx-auto my-4 w-1/2">
+
+    <!-- Thumbnails -->
+    <!-- รูปขนาดเล็ก -->
+    <div class="flex justify-center space-x-2 my-4">
+      <img onclick="openModal(this.src)"
+        src="https://www.hsemmotor.com/wp-content/uploads/2020/04/Exterior-backlight-1.jpg"
+        class="w-16 h-16 object-cover cursor-pointer rounded">
+      <img onclick="openModal(this.src)"
+        src="https://www.hsemmotor.com/wp-content/uploads/2020/04/Exterior-3speed-1.jpg"
+        class="w-16 h-16 object-cover cursor-pointer rounded">
+      <img onclick="openModal(this.src)"
+        src="https://www.hsemmotor.com/wp-content/uploads/2020/04/Exterior-headlight-1.jpg"
+        class="w-16 h-16 object-cover cursor-pointer rounded">
+      <img onclick="openModal(this.src)"
+        src="https://www.hsemmotor.com/wp-content/uploads/2020/04/Exterior-disbrake-1.jpg"
+        class="w-16 h-16 object-cover cursor-pointer rounded">
+      <img onclick="openModal(this.src)"
+        src="https://www.hsemmotor.com/wp-content/uploads/2020/04/Exterior-digital-mater-1.jpg"
+        class="w-16 h-16 object-cover cursor-pointer rounded">
+      <img onclick="openModal(this.src)"
+        src="https://www.hsemmotor.com/wp-content/uploads/2020/04/Exterior-chromium-1.jpg"
+        class="w-16 h-16 object-cover cursor-pointer rounded">
+    </div>
+
+    <!-- Modal -->
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+      <div class="relative">
+        <button onclick="closeModal()" class="absolute top-2 right-2 text-white text-2xl font-bold">×</button>
+        <img id="modalImage" class="w-[90vw] max-w-md rounded shadow-lg">
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      function openModal(src) {
+        document.getElementById("modalImage").src = src;
+        document.getElementById("imageModal").classList.remove("hidden");
+      }
+
+      function closeModal() {
+        document.getElementById("imageModal").classList.add("hidden");
+      }
+
+      // Optional: close modal on ESC key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+      });
+    </script>
+
+    <h2 class="text-blue-400 text-xl font-semibold">Wings - 2025</h2>
+    <p class="max-w-3xl mx-auto my-4 text-gray-700">
+      มอเตอร์ไซค์สำหรับทุกคนจาก 3,000 วัตต์ จาก BOSCH
+      ผู้ผลิตมอเตอร์ที่มีความโดดเด่นในเทคโนโลยีแบบเยอรมันระดับชั้นนำของโลก โดยมอเตอร์ BOSCH
+      ให้คุณภาพและสมรรถนะที่เชื่อถือได้ WINGS โดดเด่นในด้านความทนทานและคุณภาพวัสดุอย่างเยี่ยมประสิทธิภาพ
+      พัฒนาเทคโนโลยีล้ำหน้า - ตอบโจทย์ไลฟ์สไตล์ของคุณทันสมัย!
+    </p>
+
+    <!-- Specs -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-left max-w-3xl mx-auto">
+      <div>🚀 Speed<br><strong>60 km/h</strong></div>
+      <div>🏋️ Weight<br><strong>150 Kg</strong></div>
+      <div>🔋 Charge<br><strong>4 H</strong></div>
+      <div>📍 Distance<br><strong>60 km</strong></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-10 bg-gray-50">
+    <h3 class="text-center text-2xl font-semibold mb-6">Price</h3>
+    <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+      <div id="starter" class="plan-card border-2 rounded-xl p-4 w-40 text-center border-cyan-400 cursor-pointer"
+        onclick="selectPlan('starter')">
+        <p class="text-cyan-500 font-bold">Starter 7 day</p>
+        <p class="text-lg font-semibold">150</p>
+        <p class="text-sm">/ Day</p>
+      </div>
+      <div id="premium1" class="plan-card border-2 rounded-xl p-4 w-40 text-center border-cyan-400 cursor-pointer"
+        onclick="selectPlan('premium1')">
+        <p class="text-cyan-500 font-bold">Premium 15 day</p>
+        <p class="text-lg font-semibold">145</p>
+        <p class="text-sm">/ Day</p>
+      </div>
+      <div id="elite1" class="plan-card border-2 rounded-xl p-4 w-40 text-center border-cyan-400 cursor-pointer"
+        onclick="selectPlan('elite1')">
+        <p class="text-cyan-500 font-bold">Elite 30 day</p>
+        <p class="text-lg font-semibold">140</p>
+        <p class="text-sm">/ Day</p>
+      </div>
+      <div id="premium2" class="plan-card border-2 rounded-xl p-4 w-40 text-center border-cyan-400 cursor-pointer"
+        onclick="selectPlan('premium2')">
+        <p class="text-cyan-500 font-bold">Premium 90 day</p>
+        <p class="text-lg font-semibold">133</p>
+        <p class="text-sm">/ Day</p>
+      </div>
+      <div id="elite2" class="plan-card border-2 rounded-xl p-4 w-40 text-center border-cyan-400 cursor-pointer"
+        onclick="selectPlan('elite2')">
+        <p class="text-cyan-500 font-bold">Elite 365 day</p>
+        <p class="text-lg font-semibold">126</p>
+        <p class="text-sm">/ Day</p>
+      </div>
+    </div>
+    <div class="text-center mt-8">
+      <button class="bg-blue-500 text-white px-6 py-2 rounded-full hover:bg-blue-600">Rent Now →</button>
+    </div>
+  </section>
+</body>
+
+</html>
+<hr style="border: none; border-top: 1px solid #000000; margin: 2rem 0;">
+<footer style="background-color: #fff; padding: 3rem 1rem; font-family: sans-serif;">
+  <div class="footer-container">
+    <!-- Social Section -->
+    <div class="footer-social">
+      <p class="social-title">Follow us on</p>
+      <div class="social-icons">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733635.png" alt="X">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/LINE_logo.svg/512px-LINE_logo.svg.png"
+          alt="LINE">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+        <img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook">
+      </div>
+      <!-- Store Buttons -->
+      <div class="store-buttons" style="display: flex; flex-direction: column; gap: 14px; margin-top: 1.5rem;">
+        <a href="#">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store"
+            style="width: 100px;">
+        </a>
+        <a href="#">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+            alt="Google Play" style="width: 100px;">
+        </a>
+      </div>
+    </div>
+
+    <!-- Links Section -->
+    <!-- Links Section -->
+    <div class="footer-links">
+      <div class="link-col">
+        <p><strong>หน้าหลัก</strong></p>
+        <p><strong>สินค้า</strong></p>
+        <p><strong>เช่า</strong></p>
+        <p><strong>โปรโมชั่น</strong></p>
+        <p><strong>สังคม</strong></p>
+        <p><strong>ติดต่อเรา</strong></p>
+      </div>
+      <div class="link-col">
+        <p>Mobila S/ Wings</p>
+        <p>Mobila G Gen 1</p>
+        <p>Mobila G V.1</p>
+        <p>Mobila G V.2</p>
+        <p>Wings G</p>
+        <p>Lazer</p>
+      </div>
+      <div class="link-col">
+        <p>บล็อก/รีวิว</p>
+        <p>ข่าวสาร</p>
+        <p>ที่ตั้ง</p>
+        <p>ช่วยเหลือ</p>
+        <p>&nbsp;</p> <!-- เติมให้ความสูงเท่าคอลัมน์อื่น -->
+        <p>&nbsp;</p>
+      </div>
+    </div>
+
+    <!-- Logo Section -->
+    <div class="footer-logo">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+        alt="Logo">
+      <p><em>H SEM MOTOR</em></p>
+      <p class="copyright">© 2025 HSEM-Rental. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .footer-social img {
+    width: 24px;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-logo img {
+    width: 120px;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 3rem;
+    text-align: left;
+    align-items: start;
+  }
+
+  .link-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .link-col p {
+    margin: 0.3rem 0;
+  }
+
+  .footer-links div p {
+    margin: 0.3rem 0;
+  }
+
+  .social-title {
+    color: #1877f2;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .copyright {
+    font-size: 0.85rem;
+    color: #555;
+  }
+
+  @media (max-width: 768px) {
+    .footer-container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ให้โลโก้อยู่บนสุด */
+    .footer-logo {
+      order: 1;
+      margin-top: 1rem;
+    }
+
+    /* ให้ social icons อยู่ด้านล่าง */
+    .footer-social {
+      order: 2;
+      margin-top: 1.5rem;
+    }
+
+    /* จัด social icons ให้อยู่ตรงกลาง */
+    .social-icons {
+      justify-content: center;
+    }
+
+    /* อาจซ่อนบางอย่างถ้าต้องการ */
+    .footer-links {
+      display: none;
+    }
+  }
+</style>

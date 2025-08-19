@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H SEM EV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-straight/css/uicons-solid-straight.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+</head>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: #f7f9fb;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    .header-img {
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .section-title {
+        margin: 20px 0 10px;
+        font-size: 24px;
+        color: #3799ea;
+        font-weight: bold;
+    }
+
+    .price {
+        color: #3799ea;
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .logo img {
+        height: 80px;
+        /* ปรับขนาดความสูงตามที่ต้องการ */
+        width: auto;
+        /* รักษาสัดส่วนของรูปภาพ */
+        max-height: 60px;
+        /* เพื่อไม่ให้เกินขนาดที่ตั้งไว้ */
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: sans-serif;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        background-color: white;
+        position: relative;
+    }
+
+    .logo {
+        flex-shrink: 0;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 80px;
+    }
+
+    .nav-menu a {
+        text-decoration: none;
+        color: black;
+        font-weight: 500;
+    }
+
+    .hamburger {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+        .nav-menu {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 10px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            /* ให้เมนูอยู่เหนือ element อื่น */
+        }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+        .hamburger {
+            display: block;
+        }
+    }
+
+    hr {
+        margin: 0;
+        color: inherit;
+        border: 0;
+        border-top: var(--bs-border-width) solid;
+        opacity: .25;
+    }
+
+    .nav-menu a.active {
+        background-color: #5fc1f0;
+        color: white;
+        padding: 1px 9px;
+        border-radius: 20px;
+    }
+</style>
+
+<body class="bg-white font-sans">
+    <header class="header">
+        <!-- Logo -->
+        <a href="หน้าหลัก.html" class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+                alt="H SEM Logo" height="60">
+        </a>
+
+        <!-- Hamburger icon -->
+        <div class="hamburger" onclick="toggleMenu()">
+            <img src="https://i.postimg.cc/rFnR6R57/Vector.png" alt="Menu" style="width: 30px;">
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav-menu" id="navMenu">
+            <a href="หน้าสินค้า.html">สินค้า</a>
+            <a href="หน้าเช่า.html">หน้าเช่า</a>
+            <a href="โปรโมชั่น.html">โปรโมชั่น</a>
+            <a href="สังคม.html" class="active">สังคม</a>
+            <a href="ติดต่อเรา.html">ติดต่อเรา</a>
+            <!-- Language Switcher -->
+            <a href="../หน้าWebภาษาอังกฤษ/Social2.html" class="language-switcher">
+                <i class="fi fi-sr-globe" style="font-size: 20px; vertical-align: middle;"></i>
+                <span style="color: rgb(0, 170, 255);">TH</span>
+            </a>
+        </nav>
+    </header>
+    <hr style="border: none; border-top: 2px solid #000000;">
+    <script>
+        function toggleMenu() {
+            document.getElementById("navMenu").classList.toggle("active");
+        }
+    </script>
+    <section class="news-section">
+        <h1 class="news-title" Style="color:#397CC0;">ตู้ชาร์จอัจฉริยะ H SEM กด เปิด</h1>
+        <h1 class="news-title" Style="color:#397CC0;">และ เปลี่ยน ง่าย ๆ แค่นี้ จริงเหรอ?</h1>
+
+        <div class="main-news">
+            <!-- รูปภาพหลัก -->
+            <img src="https://i.postimg.cc/g2xBPLgK/38677e7e44bd2ab267526c57588f9bc0e4fa17aa.png" alt="Main News"
+                class="main-img" />
+
+            <!-- หัวข้อ -->
+            <div style="margin-top: 16px;">
+                <h3 style="margin: 0;">“รถมอเตอร์ไซค์ไฟฟ้าซื้อเพื่ออะไร ถ้าไม่มีตู้ชาร์จ”</h3>
+                <h3 style="margin: 0;">“ตู้ชาร์จไม่มี ซื้อไปแบตหมดกลางทางทำไง?”</h3>
+                <br>
+            </div>
+
+            <!-- เนื้อหา -->
+            <div class="text-block">
+                <p>
+                    <strong>HSEM</strong>
+                    เชื่อเหลือเกินว่าหลายคนที่วางแผนเอาไว้ว่าจะซื้อรถมอเตอร์ไซค์ไฟฟ้าคงจะคิดเกี่ยวกับเรื่องนี้อย่างหนักแน่นอน
+                    เนื่องจากตู้ชาร์จแบตเตอรี่รถพลังงานไฟฟ้านั้นก็เปรียบเสมือนกับน้ำมันที่เป็นพลังงานหลักในการขับเคลื่อนรถมอเตอร์ไซค์ทั่วไปนั่นเอง
+                </p>
+
+                <p>
+                    อย่างไรก็ตามแต่ เป็นที่ทราบกันดีว่าสถานีชาร์จรถพลังงานไฟฟ้า หรือตู้ชาร์จแบตเตอรี่รถพลังงานไฟฟ้า
+                    เป็นอะไรที่หาได้ยากอย่างมากในประเทศไทย
+                    นั่นจึงทำให้การตัดสินใจซื้อรถพลังงานไฟฟ้ายังไม่บูมเท่าที่ควร ด้วยเหตุนี้เอง HSEM
+                    จึงได้ผลิตตู้ชาร์จอัจฉริยะขึ้นมาเพื่อรองรับการใช้งานของคุณลูกค้า
+                </p>
+
+                <!-- รูปเพิ่มเติมใต้อธิบาย -->
+                <img src="https://i.postimg.cc/kG2RhRcG/9926ea6df761cdc749d3445c770062fb660c3ca8.png"
+                    alt="Smart Charger" class="extra-img" />
+            </div>
+        </div>
+
+        <style>
+            .text-block {
+                max-width: 600px;
+                text-align: justify;
+                margin: 0 auto;
+                font-size: 16px;
+                font-family: sans-serif;
+            }
+
+            .main-news {
+                margin-bottom: 40px;
+                text-align: center;
+                padding: 0 20px;
+            }
+
+            .main-news .main-img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 8px;
+            }
+
+            .extra-img {
+                margin-top: 20px;
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                border-radius: 8px;
+            }
+
+            /* สำหรับหน้าจอขนาดเล็ก */
+            @media (max-width: 600px) {
+                .text-block {
+                    font-size: 15px;
+                    padding: 0 10px;
+                }
+
+                .main-news h3 {
+                    font-size: 16px;
+                }
+            }
+        </style>
+</body>
+
+</html>
+<hr style="border: none; border-top: 1px solid #000000; margin: 2rem 0;">
+<footer style="background-color: #fff; padding: 3rem 1rem; font-family: sans-serif;">
+    <div class="footer-container">
+        <!-- Social Section -->
+        <div class="footer-social">
+            <p class="social-title">Follow us on</p>
+            <div class="social-icons">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733635.png" alt="X">
+                <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/LINE_logo.svg/512px-LINE_logo.svg.png"
+                    alt="LINE">
+                <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+                <img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook">
+            </div>
+            <!-- Store Buttons -->
+            <div class="store-buttons" style="display: flex; flex-direction: column; gap: 14px; margin-top: 1.5rem;">
+                <a href="#">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                        alt="App Store" style="width: 100px;">
+                </a>
+                <a href="#">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Google Play" style="width: 100px;">
+                </a>
+            </div>
+        </div>
+        <!-- Links Section -->
+        <div class="footer-links">
+            <div class="link-col">
+                <p><strong>หน้าหลัก</strong></p>
+                <p><strong>สินค้า</strong></p>
+                <p><strong>เช่า</strong></p>
+                <p><strong>โปรโมชั่น</strong></p>
+                <p><strong>สังคม</strong></p>
+                <p><strong>ติดต่อเรา</strong></p>
+            </div>
+            <div class="link-col">
+                <p>Mobila S/ Wings</p>
+                <p>Mobila G Gen 1</p>
+                <p>Mobila G V.1</p>
+                <p>Mobila G V.2</p>
+                <p>Wings G</p>
+                <p>Lazer</p>
+            </div>
+            <div class="link-col">
+                <p>บล็อก/รีวิว</p>
+                <p>ข่าวสาร</p>
+                <p>ที่ตั้ง</p>
+                <p>ช่วยเหลือ</p>
+                <p>&nbsp;</p> <!-- เติมให้ความสูงเท่าคอลัมน์อื่น -->
+                <p>&nbsp;</p>
+            </div>
+        </div>
+
+        <!-- Logo Section -->
+        <div class="footer-logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+                alt="Logo">
+            <p><em>H SEM MOTOR</em></p>
+            <p class="copyright">© 2025 HSEM-Rental. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .footer-social img {
+        width: 24px;
+    }
+
+    .social-icons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .footer-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-logo img {
+        width: 120px;
+        margin-bottom: 0.5rem;
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        gap: 3rem;
+        text-align: left;
+        align-items: start;
+    }
+
+    .link-col {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .link-col p {
+        margin: 0.3rem 0;
+    }
+
+    .footer-links div p {
+        margin: 0.3rem 0;
+    }
+
+    .social-title {
+        color: #1877f2;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+
+    .copyright {
+        font-size: 0.85rem;
+        color: #555;
+    }
+
+    @media (max-width: 768px) {
+        .footer-container {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* ให้โลโก้อยู่บนสุด */
+        .footer-logo {
+            order: 1;
+            margin-top: 1rem;
+        }
+
+        /* ให้ social icons อยู่ด้านล่าง */
+        .footer-social {
+            order: 2;
+            margin-top: 1.5rem;
+        }
+
+        /* จัด social icons ให้อยู่ตรงกลาง */
+        .social-icons {
+            justify-content: center;
+        }
+
+        /* อาจซ่อนบางอย่างถ้าต้องการ */
+        .footer-links {
+            display: none;
+        }
+    }
+</style>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>H SEM EV</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+
+  <script>
+    function selectPlan(planId) {
+      document.querySelectorAll('.plan-card').forEach(card => {
+        card.classList.remove('ring-2', 'ring-blue-500');
+      });
+      document.getElementById(planId).classList.add('ring-2', 'ring-blue-500');
+    }
+  </script>
+
+</head>
+
+<body class="bg-white font-sans">
+  <header class="header">
+    <!-- Logo -->
+    <a href="หน้าหลัก.html" class="logo">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+        alt="H SEM Logo" height="60">
+    </a>
+
+    <!-- Hamburger icon -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <img src="https://i.postimg.cc/rFnR6R57/Vector.png" alt="Menu" style="width: 30px;">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu" id="navMenu">
+      <a href="หน้าสินค้า.html">สินค้า</a>
+      <a href="หน้าเช่า.html" class="active">หน้าเช่า</a>
+      <a href="โปรโมชั่น.html">โปรโมชั่น</a>
+      <a href="สังคม.html">สังคม</a>
+      <a href="ติดต่อเรา.html">ติดต่อเรา</a>
+      <!-- Language Switcher -->
+      <a href="../หน้าWebภาษาอังกฤษ/หน้าสั่งซื้อ.html" class="language-switcher">
+        <i class="fi fi-sr-globe" style="font-size: 20px; vertical-align: middle;"></i>
+        <span style="color: rgb(0, 170, 255);">TH</span>
+      </a>
+    </nav>
+  </header>
+
+  <style>
+    .logo img {
+      height: 80px;
+      /* ปรับขนาดความสูงตามที่ต้องการ */
+      width: auto;
+      /* รักษาสัดส่วนของรูปภาพ */
+      max-height: 60px;
+      /* เพื่อไม่ให้เกินขนาดที่ตั้งไว้ */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: white;
+      position: relative;
+    }
+
+    .logo {
+      flex-shrink: 0;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 80px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        padding: 10px 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        /* ให้เมนูอยู่เหนือ element อื่น */
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+    }
+
+    .nav-menu a.active {
+      background-color: #5fc1f0;
+      color: white;
+      padding: 1px 9px;
+      border-radius: 20px;
+    }
+  </style>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navMenu").classList.toggle("active");
+    }
+  </script>
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <h2 class="text-xl font-bold text-blue-600 mb-4">Choose your EV</h2>
+    <div class="overflow-x-auto sm:overflow-x-visible">
+      <div class="flex gap-4 sm:grid sm:grid-cols-2 md:grid-cols-3">
+
+        <!-- Card 1 -->
+        <div
+          class="card min-w-[250px] sm:min-w-0 bg-white shadow-lg rounded-xl p-4 text-center flex-shrink-0 transition-transform transform hover:scale-105 hover:z-10">
+          <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-wing-color.jpg" alt="Wings"
+            class="mx-auto w-32 h-32 object-contain">
+          <h3 class="mt-2 text-lg font-semibold">Wings</h3>
+          <div class="text-sm text-gray-600 space-y-1 mt-1">
+            <p>🚀 60 km/h</p>
+            <p>🏋️ 150 kg</p>
+            <p>🔋 4 H</p>
+            <p>📍 60 km</p>
+          </div>
+          <p class="mt-2 text-blue-600 font-bold text-base">THB 120 <span
+              class="text-sm font-normal text-gray-500">/day</span></p>
+        </div>
+
+        <!-- Card 2 -->
+        <div
+          class="card min-w-[250px] sm:min-w-0 bg-white shadow-lg rounded-xl p-4 text-center flex-shrink-0 transition-transform transform hover:scale-105 hover:z-10">
+          <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-mobila-g-color-2.jpg" alt="Mobila G"
+            class="mx-auto w-32 h-32 object-contain">
+          <h3 class="mt-2 text-lg font-semibold">Mobila G</h3>
+          <div class="text-sm text-gray-600 space-y-1 mt-1">
+            <p>🚀 60 km/h</p>
+            <p>🏋️ 150 kg</p>
+            <p>🔋 4 H</p>
+            <p>📍 60 km</p>
+          </div>
+          <p class="mt-2 text-blue-600 font-bold text-base">THB 120 <span
+              class="text-sm font-normal text-gray-500">/day</span></p>
+        </div>
+
+        <!-- Card 3 -->
+        <div
+          class="card min-w-[250px] sm:min-w-0 bg-white shadow-lg rounded-xl p-4 text-center flex-shrink-0 transition-transform transform hover:scale-105 hover:z-10">
+          <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-mobila-s-color.jpg" alt="Mobila S"
+            class="mx-auto w-32 h-32 object-contain">
+          <h3 class="mt-2 text-lg font-semibold">Mobila S</h3>
+          <div class="text-sm text-gray-600 space-y-1 mt-1">
+            <p>🚀 60 km/h</p>
+            <p>🏋️ 150 kg</p>
+            <p>🔋 4 H</p>
+            <p>📍 60 km</p>
+          </div>
+          <p class="mt-2 text-blue-600 font-bold text-base">THB 120 <span
+              class="text-sm font-normal text-gray-500">/day</span></p>
+        </div>
+
+        <!-- Card 4 -->
+        <div
+          class="card min-w-[250px] sm:min-w-0 bg-white shadow-lg rounded-xl p-4 text-center flex-shrink-0 transition-transform transform hover:scale-105 hover:z-10">
+          <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-ciao-color.jpg" alt="Ciao"
+            class="mx-auto w-32 h-32 object-contain">
+          <h3 class="mt-2 text-lg font-semibold">Ciao</h3>
+          <div class="text-sm text-gray-600 space-y-1 mt-1">
+            <p>🚀 60 km/h</p>
+            <p>🏋️ 150 kg</p>
+            <p>🔋 4 H</p>
+            <p>📍 60 km</p>
+          </div>
+          <p class="mt-2 text-blue-600 font-bold text-base">THB 120 <span
+              class="text-sm font-normal text-gray-500">/day</span></p>
+        </div>
+
+        <!-- Card 5 -->
+        <div
+          class="card min-w-[250px] sm:min-w-0 bg-white shadow-lg rounded-xl p-4 text-center flex-shrink-0 transition-transform transform hover:scale-105 hover:z-10">
+          <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-wing-color.jpg" alt="Wings"
+            class="mx-auto w-32 h-32 object-contain">
+          <h3 class="mt-2 text-lg font-semibold">Wings</h3>
+          <div class="text-sm text-gray-600 space-y-1 mt-1">
+            <p>🚀 60 km/h</p>
+            <p>🏋️ 150 kg</p>
+            <p>🔋 4 H</p>
+            <p>📍 60 km</p>
+          </div>
+          <p class="mt-2 text-blue-600 font-bold text-base">THB 120 <span
+              class="text-sm font-normal text-gray-500">/day</span></p>
+        </div>
+
+        <!-- Card 6 -->
+        <div
+          class="card min-w-[250px] sm:min-w-0 bg-white shadow-lg rounded-xl p-4 text-center flex-shrink-0 transition-transform transform hover:scale-105 hover:z-10">
+          <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-mobila-s-color.jpg" alt="Mobila S"
+            class="mx-auto w-32 h-32 object-contain">
+          <h3 class="mt-2 text-lg font-semibold">Mobila S</h3>
+          <div class="text-sm text-gray-600 space-y-1 mt-1">
+            <p>🚀 80 km/h</p>
+            <p>🏋️ 150 kg</p>
+            <p>🔋 4 H</p>
+            <p>📍 70 km</p>
+          </div>
+          <p class="mt-2 text-blue-600 font-bold text-base">THB 120 <span
+              class="text-sm font-normal text-gray-500">/day</span></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- เส้นปะ -->
+  <hr class="border-t-2 border-dashed border-black my-6">
+  </section>
+  <!-- Compare -->
+  <section class="bg-gray-50 py-10" id="compare">
+    <div class="text-center mb-6">
+      <h2 class="text-2xl font-bold text-blue-500">Compare</h2>
+    </div>
+    <div class="overflow-x-auto sm:overflow-x-visible">
+      <div class="flex gap-4 sm:grid sm:grid-cols-2 md:grid-cols-3">
+        <!-- Compare Card 1 -->
+        <div
+          class="card min-w-[250px] sm:min-w-0 bg-white shadow-lg rounded-xl p-4 text-center flex-shrink-0 transition-transform transform hover:scale-105 hover:z-10">
+          <select class="w-full border px-2 py-1 mb-2">
+            <option>Mobila S / Wings</option>
+          </select>
+          <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-wing-color.jpg" alt=""
+            class="mx-auto w-36 h-36 object-contain">
+          <p>🚀 60 km/h</p>
+          <p>🏋️ 150 kg</p>
+          <p>🔋 4 H</p>
+          <p>📍 60 km</p>
+          <select class="w-full border px-2 py-1 mt-2">
+            <option>Package 7 Day</option>
+          </select>
+          <p class="mt-2 font-semibold text-blue-500">THB 150 /day</p>
+        </div>
+
+        <!-- Compare Card 2 -->
+        <div
+          class="card min-w-[250px] sm:min-w-0 bg-white shadow-lg rounded-xl p-4 text-center flex-shrink-0 transition-transform transform hover:scale-105 hover:z-10">
+          <select class="w-full border px-2 py-1 mb-2">
+            <option>Mobila G</option>
+          </select>
+          <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-mobila-g-color-2.jpg" alt=""
+            class="mx-auto w-36 h-36 object-contain">
+          <p>🚀 60 km/h</p>
+          <p>🏋️ 150 kg</p>
+          <p>🔋 4 H</p>
+          <p>📍 60 km</p>
+          <select class="w-full border px-2 py-1 mt-2">
+            <option>Package 7 Day</option>
+          </select>
+          <p class="mt-2 font-semibold text-blue-500">THB 150 /day</p>
+        </div>
+
+        <!-- Compare Card 3 -->
+        <div
+          class="card min-w-[250px] sm:min-w-0 bg-white shadow-lg rounded-xl p-4 text-center flex-shrink-0 transition-transform transform hover:scale-105 hover:z-10">
+          <select class="w-full border px-2 py-1 mb-2">
+            <option>Ciao</option>
+          </select>
+          <img src="https://www.hsemmotor.com/wp-content/uploads/2020/11/button-ciao-color.jpg" alt=""
+            class="mx-auto w-36 h-36 object-contain">
+          <p>🚀 60 km/h</p>
+          <p>🏋️ 150 kg</p>
+          <p>🔋 4 H</p>
+          <p>📍 60 km</p>
+          <select class="w-full border px-2 py-1 mt-2">
+            <option>Package 7 Day</option>
+          </select>
+          <p class="mt-2 font-semibold text-blue-500">THB 150 /day</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-8">
+      <button class="bg-blue-500 text-white px-6 py-2 rounded-full hover:bg-blue-600">Rent Now →</button>
+    </div>
+    <style>
+      .py-10 {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    </style>
+  </section>
+
+</body>
+
+</html>
+<hr style="border: none; border-top: 1px solid #000000; margin: 2rem 0;">
+<footer style="background-color: #fff; padding: 3rem 1rem; font-family: sans-serif;">
+  <div class="footer-container">
+    <!-- Social Section -->
+    <div class="footer-social">
+      <p class="social-title">Follow us on</p>
+      <div class="social-icons">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733635.png" alt="X">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/LINE_logo.svg/512px-LINE_logo.svg.png"
+          alt="LINE">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+        <img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook">
+      </div>
+    </div>
+
+    <!-- Links Section -->
+    <div class="footer-links">
+      <div>
+        <p><strong>Home</strong></p>
+        <p><strong>Product</strong></p>
+        <p><strong>Rental</strong></p>
+        <p><strong>Promotion</strong></p>
+        <p><strong>Social</strong></p>
+        <p><strong>About us</strong></p>
+      </div>
+      <div>
+        <p>Mobila S/ Wings</p>
+        <p>Mobila G Gen 1</p>
+        <p>Mobila G V.1</p>
+        <p>Mobila G V.2</p>
+        <p>Wings G</p>
+        <p>Lazer</p>
+      </div>
+      <div>
+        <p>Blog/Review</p>
+        <p>News</p>
+        <p>Address</p>
+        <p>Support</p>
+      </div>
+    </div>
+
+    <!-- Logo Section -->
+    <div class="footer-logo">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+        alt="Logo">
+      <p><em>H SEM MOTOR</em></p>
+      <p class="copyright">© 2025 HSEM-Rental. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .footer-social img {
+    width: 24px;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-logo img {
+    width: 120px;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links div p {
+    margin: 0.3rem 0;
+  }
+
+  .social-title {
+    color: #1877f2;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .copyright {
+    font-size: 0.85rem;
+    color: #555;
+  }
+
+  @media (max-width: 768px) {
+    .footer-container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ให้โลโก้อยู่บนสุด */
+    .footer-logo {
+      order: 1;
+      margin-top: 1rem;
+    }
+
+    /* ให้ social icons อยู่ด้านล่าง */
+    .footer-social {
+      order: 2;
+      margin-top: 1.5rem;
+    }
+
+    /* จัด social icons ให้อยู่ตรงกลาง */
+    .social-icons {
+      justify-content: center;
+    }
+
+    /* อาจซ่อนบางอย่างถ้าต้องการ */
+    .footer-links {
+      display: none;
+    }
+  }
+</style>

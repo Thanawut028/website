@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H SEM EV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-straight/css/uicons-solid-straight.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+</head>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: #f7f9fb;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    .header-img {
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .section-title {
+        margin: 20px 0 10px;
+        font-size: 24px;
+        color: #3799ea;
+        font-weight: bold;
+    }
+
+    .price {
+        color: #3799ea;
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .logo img {
+        height: 80px;
+        /* ปรับขนาดความสูงตามที่ต้องการ */
+        width: auto;
+        /* รักษาสัดส่วนของรูปภาพ */
+        max-height: 60px;
+        /* เพื่อไม่ให้เกินขนาดที่ตั้งไว้ */
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: sans-serif;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        background-color: white;
+        position: relative;
+    }
+
+    .logo {
+        flex-shrink: 0;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 80px;
+    }
+
+    .nav-menu a {
+        text-decoration: none;
+        color: black;
+        font-weight: 500;
+    }
+
+    .hamburger {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    hr {
+        margin: 0;
+        color: inherit;
+        border: 0;
+        border-top: var(--bs-border-width) solid;
+        opacity: .25;
+    }
+
+    .nav-menu a.active {
+        background-color: #5fc1f0;
+        color: white;
+        padding: 1px 9px;
+        border-radius: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .nav-menu {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 10px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            /* ให้เมนูอยู่เหนือ element อื่น */
+        }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+        .hamburger {
+            display: block;
+        }
+
+    }
+</style>
+
+<body class="bg-white font-sans">
+    <header class="header">
+        <!-- Logo -->
+        <a href="หน้าหลัก.html" class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+                alt="H SEM Logo" height="60">
+        </a>
+
+        <!-- Hamburger icon -->
+        <div class="hamburger" onclick="toggleMenu()">
+            <img src="https://i.postimg.cc/rFnR6R57/Vector.png" alt="Menu" style="width: 30px;">
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav-menu" id="navMenu">
+            <a href="หน้าสินค้า.html">สินค้า</a>
+            <a href="หน้าเช่า.html">หน้าเช่า</a>
+            <a href="โปรโมชั่น.html" class="active">โปรโมชั่น</a>
+            <a href="สังคม.html">สังคม</a>
+            <a href="ติดต่อเรา.html">ติดต่อเรา</a>
+            <!-- Language Switcher -->
+            <a href="../หน้าWebภาษาอังกฤษ/Promotion.html" class="language-switcher">
+                <i class="fi fi-sr-globe" style="font-size: 20px; vertical-align: middle;"></i>
+                <span style="color: rgb(0, 170, 255);">TH</span>
+            </a>
+        </nav>
+    </header>
+    <script>
+        function toggleMenu() {
+            document.getElementById("navMenu").classList.toggle("active");
+        }
+    </script>
+
+    <body>
+        <hr style="border: none; border-top: 2px solid #000000;">
+        <h2 style="text-align: left; margin-top: 1rem; margin-left: 0.5rem;">Promotion</h2>
+
+        <!-- ปุ่มเปิดฟอร์ม -->
+        <button id="add-promotion-btn">➕ เพิ่ม Promotion</button>
+
+        <!-- ฟอร์มเพิ่มโปรโมชัน -->
+        <div id="promotion-form" style="display: none; margin-top: 1rem;">
+            <input type="text" id="promo-title" placeholder="ชื่อโปรโมชัน"><br>
+            <input type="text" id="promo-img" placeholder="ลิงก์รูปภาพ"><br>
+            <input type="text" id="promo-subtitle" placeholder="คำอธิบายสั้น"><br>
+            <input type="date" id="promo-date"><br>
+            <button id="save-promotion">บันทึก</button>
+        </div>
+
+        <!-- เฉพาะเนื้อหาโปรโมชั่น -->
+        <div id="news-container" class="news-container"></div>
+
+        <!-- pagination -->
+        <div class="pagination" id="pagination"></div>
+
+        <script>
+            // key localStorage
+            const STORAGE_KEY = 'promotionsData';
+
+            // default data
+            const defaultData = {
+                1: [
+                    {
+                        title: "Halloween Day",
+                        img: "https://i.postimg.cc/hjb5sB5N/321662b71da0877ffcacde43030fe91c0e6ab0d7.png",
+                        subtitle: "Top 10 most beautiful check-in spots in Ph...",
+                        date: "October 31, 2025"
+                    },
+                    {
+                        title: "Songkran Festival",
+                        img: "https://i.postimg.cc/13bG3fqw/5e429837f5876c66dceb7e18fa906b65112b20aa-1.png",
+                        subtitle: "Thailand's Biggest Water Fight Festival",
+                        date: "April 13, 2025"
+                    },
+                    {
+                        title: "Valentine Day",
+                        img: "https://i.postimg.cc/1z6pnsGT/f9957e96edce95189fb2f2045e82e4afe5737cc6.png",
+                        subtitle: "Romantic places for couples in Phuket",
+                        date: "February 14, 2025"
+                    },
+                    {
+                        title: "Loy Krathong",
+                        img: "https://i.postimg.cc/13bG3fqw/5e429837f5876c66dceb7e18fa906b65112b20aa-1.png",
+                        subtitle: "Float your Krathong at the beach",
+                        date: "November 7, 2025"
+                    }
+                ],
+                2: [
+                    {
+                        title: "Valentine Day",
+                        img: "https://i.postimg.cc/1z6pnsGT/f9957e96edce95189fb2f2045e82e4afe5737cc6.png",
+                        subtitle: "Romantic places for couples in Phuket",
+                        date: "February 14, 2025"
+                    },
+                    {
+                        title: "Loy Krathong",
+                        img: "https://i.postimg.cc/13bG3fqw/5e429837f5876c66dceb7e18fa906b65112b20aa-1.png",
+                        subtitle: "Float your Krathong at the beach",
+                        date: "November 7, 2025"
+                    }
+                ]
+            };
+
+            // โหลดข้อมูลจาก localStorage หรือใช้ default
+            function loadData() {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    try {
+                        return JSON.parse(saved);
+                    } catch {
+                        return defaultData;
+                    }
+                }
+                return defaultData;
+            }
+
+            // บันทึกข้อมูลลง localStorage
+            function saveData(data) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            }
+
+            let dataByPage = loadData();
+
+            const container = document.getElementById("news-container");
+            const paginationEl = document.getElementById("pagination");
+
+            document.getElementById("add-promotion-btn").addEventListener("click", () => {
+                const form = document.getElementById("promotion-form");
+                form.style.display = form.style.display === "none" ? "block" : "none";
+            });
+
+            document.getElementById("save-promotion").addEventListener("click", () => {
+                const title = document.getElementById("promo-title").value.trim();
+                const img = document.getElementById("promo-img").value.trim();
+                const subtitle = document.getElementById("promo-subtitle").value.trim();
+                const dateInput = document.getElementById("promo-date").value;
+
+                if (!title || !img || !subtitle || !dateInput) {
+                    alert("กรุณากรอกข้อมูลให้ครบทุกช่องครับ");
+                    return;
+                }
+
+                const date = new Date(dateInput).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+                const newPromo = { title, img, subtitle, date };
+
+                // หา page ที่ยังไม่เต็ม 4 ตัว
+                let targetPage = null;
+                for (let i = 1; i <= Object.keys(dataByPage).length; i++) {
+                    if (dataByPage[i].length < 4) {
+                        targetPage = i;
+                        break;
+                    }
+                }
+                // ถ้าเต็มทุกหน้า สร้างหน้าใหม่
+                if (!targetPage) {
+                    const newPage = Object.keys(dataByPage).length + 1;
+                    dataByPage[newPage] = [];
+                    targetPage = newPage;
+                }
+
+                dataByPage[targetPage].push(newPromo);
+
+                saveData(dataByPage);
+
+                renderNews(targetPage);
+                renderPagination(targetPage);
+                setupDeleteButtons();
+
+                // เคลียร์ฟอร์ม
+                document.getElementById("promo-title").value = "";
+                document.getElementById("promo-img").value = "";
+                document.getElementById("promo-subtitle").value = "";
+                document.getElementById("promo-date").value = "";
+                document.getElementById("promotion-form").style.display = "none";
+            });
+
+            function renderNews(page) {
+                const newsList = dataByPage[page] || [];
+                container.innerHTML = newsList.map((news, index) => `
+        <div class="news-card" data-index="${index}" data-page="${page}">
+          <img src="${news.img}" alt="${news.title}" />
+          <div class="news-content">
+            <h2>${news.title}</h2>
+            <p class="subtitle">${news.subtitle}</p>
+            <p class="description">Lorem Ipsum is simply dummy text of the printing and typeset industry...</p>
+            <div class="news-footer">
+              <span class="date"><i class="fa fa-calendar"></i> ${news.date}</span>
+              <span class="see-more">See more <i class="fa fa-arrow-circle-right"></i></span>
+            </div>
+          </div>
+          <button class="delete-btn">ลบ</button>
+        </div>
+      `).join('');
+            }
+
+            function renderPagination(activePage = 1) {
+                paginationEl.innerHTML = '';
+                const totalPages = Object.keys(dataByPage).length;
+
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageLink = document.createElement("a");
+                    pageLink.href = "#";
+                    pageLink.textContent = i;
+                    pageLink.className = "page-link" + (i == activePage ? " active" : "");
+                    pageLink.dataset.page = i;
+                    pageLink.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        renderNews(i);
+                        renderPagination(i);
+                        setupDeleteButtons();
+                    });
+                    paginationEl.appendChild(pageLink);
+                }
+            }
+
+            function setupDeleteButtons() {
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        e.preventDefault();
+
+                        const card = this.closest('.news-card');
+                        const page = card.dataset.page;
+                        const index = card.dataset.index;
+
+                        if (confirm("คุณต้องการลบโปรโมชันนี้หรือไม่?")) {
+                            dataByPage[page].splice(index, 1);
+
+                            if (dataByPage[page].length === 0) {
+                                delete dataByPage[page];
+                            }
+
+                            saveData(dataByPage);
+
+                            const pageNum = parseInt(page);
+                            const pages = Object.keys(dataByPage).map(p => parseInt(p)).sort((a, b) => a - b);
+                            const newPage = pages.includes(pageNum) ? pageNum : pages[pages.length - 1] || 1;
+
+                            renderNews(newPage);
+                            renderPagination(newPage);
+                            setupDeleteButtons();
+                        }
+                    });
+                });
+            }
+
+            // โหลดตอนเปิดหน้า
+            renderNews(1);
+            renderPagination(1);
+            setupDeleteButtons();
+        </script>
+
+        <style>
+            .delete-btn {
+                margin-left: auto;
+                background: #ff5252;
+                color: white;
+                border: none;
+                padding: 8px 12px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 0.85rem;
+                transition: background 0.2s;
+            }
+
+            .delete-btn:hover {
+                background: #e53935;
+            }
+
+            body {
+                font-family: 'Arial', sans-serif;
+                background: #f7f9fb;
+                margin: 0;
+                padding: 0;
+            }
+
+            .news-container {
+                max-width: 900px;
+                margin: 40px auto;
+                padding: 0 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .news-card {
+                display: flex;
+                align-items: center;
+                background: #fff;
+                border-radius: 16px;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+                overflow: hidden;
+                transition: transform 0.2s ease;
+                padding: 16px;
+                gap: 20px;
+            }
+
+            .news-card:hover {
+                transform: translateY(-4px);
+            }
+
+            .news-card img {
+                width: 160px;
+                height: 160px;
+                object-fit: cover;
+                border-radius: 12px;
+                flex-shrink: 0;
+            }
+
+            .news-content {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+            }
+
+            .news-content h2 {
+                margin: 0;
+                font-size: 1.4rem;
+                font-weight: 600;
+                color: #111;
+            }
+
+            .subtitle {
+                font-weight: 600;
+                margin-top: 8px;
+                color: #222;
+            }
+
+            .description {
+                font-size: 0.9rem;
+                color: #555;
+                margin-top: 6px;
+            }
+
+            .news-footer {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: auto;
+                font-size: 0.85rem;
+                color: #2d0606;
+            }
+
+            .date i {
+                margin-right: 6px;
+            }
+
+            .see-more {
+                color: #1e88e5;
+                display: flex;
+                align-items: center;
+                font-weight: 500;
+            }
+
+            .see-more i {
+                margin-left: 6px;
+            }
+
+            .pagination {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+                margin-top: 20px;
+                flex-wrap: wrap;
+            }
+
+            .pagination a {
+                padding: 6px 12px;
+                background: #f5f5f5;
+                border-radius: 50%;
+                color: #333;
+                text-decoration: none;
+                font-weight: 500;
+                transition: background 0.2s;
+            }
+
+            .pagination a.active {
+                background: #1e88e5;
+                color: white;
+            }
+
+            .pagination a:hover:not(.active) {
+                background: #e0e0e0;
+            }
+        </style>
+    </body>
+    <hr style="border: none; border-top: 1px solid #000000; margin: 2rem 0;">
+    <footer style="background-color: #fff; padding: 3rem 1rem; font-family: sans-serif;">
+        <div class="footer-container">
+            <!-- Social Section -->
+            <div class="footer-social">
+                <p class="social-title">Follow us on</p>
+                <div class="social-icons">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733635.png" alt="X">
+                    <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/LINE_logo.svg/512px-LINE_logo.svg.png"
+                        alt="LINE">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+                    <img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook">
+                </div>
+            </div>
+
+            <!-- Links Section -->
+            <div class="footer-links">
+                <div>
+                    <p><strong>Home</strong></p>
+                    <p><strong>Product</strong></p>
+                    <p><strong>Rental</strong></p>
+                    <p><strong>Promotion</strong></p>
+                    <p><strong>Social</strong></p>
+                    <p><strong>About us</strong></p>
+                </div>
+                <div>
+                    <p>Mobila S/ Wings</p>
+                    <p>Mobila G Gen 1</p>
+                    <p>Mobila G V.1</p>
+                    <p>Mobila G V.2</p>
+                    <p>Wings G</p>
+                    <p>Lazer</p>
+                </div>
+                <div>
+                    <p>Blog/Review</p>
+                    <p>News</p>
+                    <p>Address</p>
+                    <p>Support</p>
+                </div>
+            </div>
+
+            <!-- Logo Section -->
+            <div class="footer-logo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Tvw1d6Ye_ncTJsRxD41PI-Xn4QRqfRd0aDbVgwfPa-y32a2D"
+                    alt="Logo">
+                <p><em>H SEM MOTOR</em></p>
+                <p class="copyright">© 2025 HSEM-Rental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-social img {
+            width: 24px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-logo img {
+            width: 120px;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links div p {
+            margin: 0.3rem 0;
+        }
+
+        .social-title {
+            color: #1877f2;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            /* ให้โลโก้อยู่บนสุด */
+            .footer-logo {
+                order: 1;
+                margin-top: 1rem;
+            }
+
+            /* ให้ social icons อยู่ด้านล่าง */
+            .footer-social {
+                order: 2;
+                margin-top: 1.5rem;
+            }
+
+            /* จัด social icons ให้อยู่ตรงกลาง */
+            .social-icons {
+                justify-content: center;
+            }
+
+            /* อาจซ่อนบางอย่างถ้าต้องการ */
+            .footer-links {
+                display: none;
+            }
+        }
+    </style>
+</body>
+
+</html>
